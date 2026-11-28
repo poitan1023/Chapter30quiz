@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 30: Nutrition — NCLEX-Style Review Quiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#F4F7F9',
+              card: '#FFFFFF',
+              teal: '#0F766E',
+              tealDark: '#115E59',
+              tealLight: '#F0FDFA',
+              tealBorder: '#99F6E4',
+              navy: '#0F172A',
+              slate: '#475569',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F7F9;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-card:hover:not(.disabled-option) {
+      transform: translateY(-1px);
+    }
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: slideFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Custom scrollbar for source modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Clinical Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title & Chapter Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
+                Chapter 30
+              </span>
+              <span class="text-xs font-medium text-slate-500 hidden sm:inline">Fundamentals of Nursing</span>
+            </div>
+            <h1 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight mt-0.5">
+              Nutrition — NCLEX-Style Review Quiz
+            </h1>
+          </div>
+        </div>
+
+        <!-- Mode Toggle, Live Score & Source Button -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <!-- Study / Exam Mode Switcher -->
+          <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center text-xs font-semibold" role="group" aria-label="Quiz Mode">
+            <button id="btnModeStudy" onclick="setMode('study')" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white text-teal-800 shadow-xs">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Study</span>
+            </button>
+            <button id="btnModeExam" onclick="setMode('exam')" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+              <span>Exam</span>
+            </button>
+          </div>
+
+          <!-- Live Score Badge -->
+          <div id="liveScoreBadge" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span id="scoreText">0 / 10</span>
+          </div>
+
+          <!-- Export / Copy Code Utility -->
+          <button onclick="openSourceModal()" title="View or Copy Standalone HTML Source" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:text-teal-700 hover:bg-teal-50 hover:border-teal-200 transition-colors">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Question Counter -->
+      <div id="headerProgressContainer" class="mt-3">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1.5">
+          <span id="questionCounterText">Question 1 of 10</span>
+          <span id="completionPercentText">0% Completed</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+          <div id="progressBarFill" class="h-full bg-teal-600 rounded-full transition-all duration-300 ease-out" style="width: 10%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Mode Banner Notice -->
+    <div id="modeBanner" class="mb-5 px-4 py-2.5 rounded-xl bg-teal-50/80 border border-teal-200/80 flex items-center justify-between gap-2 text-xs sm:text-sm text-teal-900">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-teal-700 shrink-0"></i>
+        <span id="modeBannerText"><strong>Study Mode:</strong> Instant feedback and detailed clinical rationales are revealed after each submission.</span>
+      </div>
+    </div>
+
+    <!-- Question Navigation Pills -->
+    <nav id="questionNavContainer" aria-label="Question navigation" class="mb-6">
+      <div id="questionPills" class="flex flex-wrap items-center gap-2">
+        <!-- Pills injected by JS -->
+      </div>
+    </nav>
+
+    <!-- Active Quiz Card View -->
+    <section id="quizView" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Question Header Strip -->
+      <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="qNumberBadge" class="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">
+            Question 1
+          </span>
+          <span id="qTypeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">
+            <i data-lucide="circle-dot" class="w-3.5 h-3.5"></i>
+            Single Choice
+          </span>
+        </div>
+        <span id="qStatusPill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-600">
+          Unanswered
+        </span>
+      </div>
+
+      <!-- Question Stem -->
+      <div class="p-5 sm:p-7">
+        <h2 id="questionStem" class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-relaxed mb-6">
+          <!-- Question text injected by JS -->
+        </h2>
+
+        <!-- SATA Helper Callout (Hidden for Single Choice) -->
+        <div id="sataHintBox" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-center gap-2">
+          <i data-lucide="check-square" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span><strong>Multiple-Response (SATA):</strong> Select <strong>all</strong> options that apply, then click <strong>Submit Answer</strong> to verify.</span>
+        </div>
+
+        <!-- Options List -->
+        <div id="optionsContainer" class="space-y-3" role="group" aria-labelledby="questionStem">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Validation Message Box (Replaces alert) -->
+        <div id="validationToast" class="hidden mt-4 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2 animate-reveal">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+          <span id="validationToastMsg">Please select at least one option before submitting.</span>
+        </div>
+
+        <!-- Primary Action Bar (Submit / Clear) -->
+        <div id="submitActionRow" class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="btnClearSelection" onclick="clearCurrentSelection()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+            Clear Selection
+          </button>
+          <button id="btnSubmitAnswer" onclick="submitCurrentAnswer()" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2 ml-auto">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Submit Answer</span>
+          </button>
+        </div>
+
+        <!-- Expandable / Highlighted Clinical Rationale Card -->
+        <div id="rationaleCard" class="hidden mt-6 rounded-2xl border overflow-hidden animate-reveal">
+          <div id="rationaleHeader" class="px-5 py-3.5 flex items-center justify-between gap-2 border-b">
+            <div class="flex items-center gap-2.5">
+              <div id="rationaleIconWrap" class="w-7 h-7 rounded-lg flex items-center justify-center">
+                <i id="rationaleIcon" data-lucide="check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 id="rationaleVerdictTitle" class="font-display font-bold text-sm sm:text-base">
+                  Correct Response
+                </h3>
+                <p id="rationaleCorrectSummary" class="text-xs font-medium opacity-90"></p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/80 text-slate-700 border border-black/5">
+              Clinical Rationale
+            </span>
+          </div>
+
+          <div class="p-5 bg-white space-y-4 text-sm leading-relaxed text-slate-700">
+            <!-- Core Rationale -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-teal-600"></i>
+                Evidence-Based Explanation
+              </h4>
+              <p id="rationaleMainText" class="text-slate-800"></p>
+            </div>
+
+            <!-- Option-by-Option Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  Why Correct
+                </div>
+                <p id="rationaleWhyCorrect" class="text-xs sm:text-sm text-emerald-950 leading-relaxed"></p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <i data-lucide="x-circle" class="w-3.5 h-3.5 text-rose-500"></i>
+                  Why Other Options Are Incorrect
+                </div>
+                <p id="rationaleWhyIncorrect" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sequential Navigation Footer -->
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button id="btnPrev" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition-all flex items-center gap-1.5">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Previous</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button id="btnFinishEarly" onclick="finishQuiz()" class="hidden px-4 py-2.5 rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold text-sm transition-all">
+            View Results Summary
+          </button>
+          <button id="btnNext" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all flex items-center gap-1.5 shadow-xs">
+            <span id="btnNextLabel">Next Question</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Results Dashboard View (Hidden until quiz completion) -->
+    <section id="resultsView" class="hidden space-y-6 animate-reveal">
+      <!-- Score Overview Hero Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-teal-800 to-slate-900 px-6 sm:px-8 py-7 text-white">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-teal-200 text-xs font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                Assessment Complete
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                Chapter 30: Nutrition Performance Summary
+              </h2>
+              <p id="performanceSubtitle" class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-xl">
+                Review your item-by-item clinical rationales below to reinforce key nursing nutrition concepts.
+              </p>
+            </div>
+
+            <!-- Score Circle / Stat Card -->
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-5 flex items-center gap-5 shrink-0">
+              <div class="text-center">
+                <div id="finalPercentDisplay" class="font-display font-extrabold text-3xl sm:text-4xl text-teal-300">
+                  0%
+                </div>
+                <div class="text-xs font-medium text-slate-300 mt-0.5">Overall Score</div>
+              </div>
+              <div class="h-12 w-px bg-white/20"></div>
+              <div class="space-y-1 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-slate-300">Correct:</span>
+                  <span id="finalCorrectCount" class="font-bold text-emerald-300">0 / 10</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-slate-300">Incorrect:</span>
+                  <span id="finalIncorrectCount" class="font-bold text-rose-300">0 / 10</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-slate-300">Readiness:</span>
+                  <span id="finalReadinessBadge" class="font-bold text-amber-300">Review Needed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown (Single-Choice vs SATA) -->
+        <div class="p-6 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50/70 border-b border-slate-200">
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>Standard Single-Choice</span>
+              <i data-lucide="circle-dot" class="w-4 h-4 text-sky-600"></i>
+            </div>
+            <div id="statSingleChoice" class="font-display font-bold text-xl text-slate-900">0 / 8 (0%)</div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+              <div id="barSingleChoice" class="h-full bg-sky-600 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+              <span>Select All That Apply (SATA)</span>
+              <i data-lucide="check-square" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <div id="statSataChoice" class="font-display font-bold text-xl text-slate-900">0 / 2 (0%)</div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+              <div id="barSataChoice" class="h-full bg-amber-500 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90 flex flex-col justify-between">
+            <div class="text-xs font-semibold text-slate-500">Actions</div>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <button onclick="retakeQuiz()" class="w-full px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-xs">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Retake Full Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar for Item Review -->
+        <div class="px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+            Detailed Question & Rationale Review
+          </h3>
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+            <button id="filterAllBtn" onclick="setReviewFilter('all')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition-all">
+              All Questions (10)
+            </button>
+            <button id="filterMissedBtn" onclick="setReviewFilter('missed')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+              Missed Only (<span id="missedFilterCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Review Cards Container -->
+      <div id="reviewListContainer" class="space-y-4">
+        <!-- Review items injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-5 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Chapter 30: Nutrition — Clinical Nursing Review Module</span>
+      <span>NCLEX-RN® Style Practice • Single-Response & Multiple-Response (SATA)</span>
+    </div>
+  </footer>
+
+  <!-- Standalone Source Code Modal -->
+  <div id="sourceModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full overflow-hidden animate-reveal">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-code-2" class="w-5 h-5 text-teal-700"></i>
+          <h3 class="font-display font-bold text-base text-slate-900">Export / Copy Standalone Quiz HTML</h3>
+        </div>
+        <button onclick="closeSourceModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-600">
+          This entire nursing quiz is self-contained in a single HTML file. You can copy the full source code to your clipboard or download it directly to run offline in any browser.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="copyFullSource()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm flex items-center gap-2 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span id="copySourceBtnText">Copy HTML to Clipboard</span>
+          </button>
+          <button onclick="downloadFullSource()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm flex items-center gap-2 transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download .html File</span>
+          </button>
+        </div>
+        <textarea id="sourceCodePreview" readonly class="w-full h-48 p-3.5 rounded-xl bg-slate-900 text-teal-200 font-mono text-xs border border-slate-700 focus:outline-none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // QUIZ DATA: CHAPTER 30 — NUTRITION (EXACT 10 QUESTIONS & RATIONALES)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        id: 1,
+        type: 'single',
+        question: 'The nurse is teaching a patient with diverticulitis about increasing fiber intake. Which of the following foods should the nurse recommend?',
+        options: [
+          { key: 'a', text: 'White bread' },
+          { key: 'b', text: 'Cream of wheat' },
+          { key: 'c', text: 'Carrots' },
+          { key: 'd', text: 'Bananas' }
+        ],
+        correctAnswers: ['c'],
+        rationale: 'Vegetables such as carrots are high in dietary fiber and help promote regular bowel movements and prevent constipation once acute diverticulitis inflammation resolves. White bread, cream of wheat, and ripe bananas are low-fiber foods.',
+        whyCorrect: 'Carrots (c) are a crisp vegetable rich in insoluble and soluble dietary fiber, which adds bulk to stool and supports long-term management after acute diverticulitis resolves.',
+        whyIncorrect: 'White bread (a) is made from refined grains stripped of bran; Cream of wheat (b) is a low-residue refined cereal; ripe bananas (d) are low in fiber and often used in low-residue diets.'
+      },
+      {
+        id: 2,
+        type: 'single',
+        question: 'A patient is prescribed furosemide and is at risk of hypokalemia. Which food choice would be beneficial to manage this potential side effect?',
+        options: [
+          { key: 'a', text: 'Applesauce' },
+          { key: 'b', text: 'Oranges' },
+          { key: 'c', text: 'Cauliflower' },
+          { key: 'd', text: 'Blueberries' }
+        ],
+        correctAnswers: ['b'],
+        rationale: 'Furosemide is a potassium-wasting loop diuretic. Oranges (and orange juice) are rich in potassium and help replenish serum potassium levels. Applesauce, cauliflower, and blueberries are relatively low in potassium.',
+        whyCorrect: 'Oranges (b) and orange juice provide high levels of dietary potassium to counteract renal potassium excretion caused by loop diuretics like furosemide.',
+        whyIncorrect: 'Applesauce (a), cauliflower (c), and blueberries (d) are low-potassium produce choices typically recommended for patients who need potassium restriction rather than supplementation.'
+      },
+      {
+        id: 3,
+        type: 'sata',
+        question: 'Which of the following actions should be taken by the nurse when caring for a patient receiving total parenteral nutrition (hyperalimentation)? (Select all that apply.)',
+        options: [
+          { key: 'a', text: 'Change the IV tubing every 24 hours according to facility protocol.' },
+          { key: 'b', text: 'Monitor patient blood glucose levels every 6 hours.' },
+          { key: 'c', text: 'Weigh the patient weekly.' },
+          { key: 'd', text: 'Administer through a peripheral IV line.' },
+          { key: 'e', text: 'Use an infusion pump for administration.' },
+          { key: 'f', text: 'Use routinely with intact GI tract.' }
+        ],
+        correctAnswers: ['a', 'b', 'e'],
+        rationale: 'Because TPN contains high concentrations of dextrose and lipids that promote bacterial growth, IV tubing is changed every 24 hours (a), blood glucose is monitored every 6 hours to detect hyperglycemia (b), and an electronic infusion pump is required to maintain a precise, steady infusion rate (e). Weights should be obtained daily (not weekly) to monitor fluid balance, TPN is hypertonic and must be given via a central venous line (not peripheral), and enteral nutrition is preferred if the GI tract is intact.',
+        whyCorrect: 'Changing tubing every 24 hours (a) prevents catheter-related bloodstream infection; checking glucose every 6 hours (b) detects dextrose-induced hyperglycemia; using an electronic infusion pump (e) prevents dangerous rate fluctuations.',
+        whyIncorrect: 'Patients on TPN require daily weights (not weekly, c) to assess fluid status; hypertonic TPN requires central venous access (not peripheral, d); enteral feeding is always preferred when the GI tract is functional (not TPN, f).'
+      },
+      {
+        id: 4,
+        type: 'single',
+        question: 'A patient is a newly diagnosed diabetic. The nurse prioritizes education focused on which of the following nutritional choices?',
+        options: [
+          { key: 'a', text: 'Limiting carbohydrates' },
+          { key: 'b', text: 'Increasing simple sugars' },
+          { key: 'c', text: 'Maintaining a 2500-calorie diet' },
+          { key: 'd', text: 'Limiting sodium intake' }
+        ],
+        correctAnswers: ['a'],
+        rationale: 'Carbohydrates have the greatest direct impact on postprandial blood glucose levels; therefore, consistent carbohydrate counting and limiting refined/excess carbohydrates is the primary nutritional priority for diabetes management. Simple sugars should be avoided, caloric needs are individualized, and sodium restriction is secondary unless hypertension is present.',
+        whyCorrect: 'Limiting and consistently distributing carbohydrates (a) directly stabilizes blood glucose excursions after meals, making it the cornerstone of initial diabetes nutrition teaching.',
+        whyIncorrect: 'Increasing simple sugars (b) causes rapid hyperglycemia; caloric targets (c) must be individualized rather than set universally at 2500 kcal; sodium restriction (d) addresses blood pressure rather than primary glycemic control.'
+      },
+      {
+        id: 5,
+        type: 'single',
+        question: 'The nurse evaluates that nutritional education for a patient on a clear liquid diet has been effective when the patient selects which food item to comply with this order?',
+        options: [
+          { key: 'a', text: 'Pudding' },
+          { key: 'b', text: 'Ice cream' },
+          { key: 'c', text: 'Chicken broth' },
+          { key: 'd', text: 'Rice' }
+        ],
+        correctAnswers: ['c'],
+        rationale: 'A clear liquid diet consists of transparent fluids that leave minimal residue in the GI tract, such as clear broth, water, apple juice, plain gelatin, and tea. Pudding and ice cream belong to a full liquid diet, and rice is a solid food.',
+        whyCorrect: 'Chicken broth (c) is transparent at body temperature and leaves virtually no gastrointestinal residue, meeting strict clear liquid diet criteria.',
+        whyIncorrect: 'Pudding (a) and ice cream (b) are opaque dairy-based items allowed only on a full liquid diet; rice (d) is a solid grain food.'
+      },
+      {
+        id: 6,
+        type: 'single',
+        question: 'The nurse instructs a patient with renal failure who is receiving hemodialysis about the type of diet needed. The nurse determines that the patient understands the education if the patient selects which diet?',
+        options: [
+          { key: 'a', text: 'High in calories' },
+          { key: 'b', text: 'Low in sodium, phosphorus, and protein' },
+          { key: 'c', text: 'Low in fiber' },
+          { key: 'd', text: 'High in potassium' }
+        ],
+        correctAnswers: ['a'],
+        rationale: 'Patients with renal failure undergoing hemodialysis require adequate to high caloric intake to prevent tissue catabolism and muscle wasting. While sodium, potassium, and phosphorus are restricted, protein intake is actually increased (typically 1.2–1.3 g/kg/day) once on hemodialysis because amino acids are lost during dialysis—making option B incorrect. High potassium is dangerous due to hyperkalemia risk.',
+        whyCorrect: 'A diet high in calories (a) supplies sufficient non-protein energy so the body does not break down endogenous muscle protein (catabolism), which would worsen uremia.',
+        whyIncorrect: 'Option (b) is incorrect because hemodialysis patients need increased (not low) protein to replace dialysis losses; a low-fiber diet (c) is not indicated and worsens constipation; high potassium (d) risks fatal cardiac dysrhythmias.'
+      },
+      {
+        id: 7,
+        type: 'single',
+        question: 'The nurse has placed a nasogastric tube for a patient requiring enteral feeding. The nurse validates placement through pH measurement and using clinical judgment. What gold standard should be used to confirm placement prior to using the tube?',
+        options: [
+          { key: 'a', text: 'Auscultation' },
+          { key: 'b', text: 'Presence of bowel sounds' },
+          { key: 'c', text: 'X-ray' },
+          { key: 'd', text: 'Patient affirmation' }
+        ],
+        correctAnswers: ['c'],
+        rationale: 'Radiographic (X-ray) confirmation is the gold standard for verifying initial nasogastric tube placement in the stomach or small intestine prior to initiating feedings or medications. Auscultation (the air bolus method) is unreliable and no longer recommended.',
+        whyCorrect: 'An abdominal/chest X-ray (c) directly visualizes the radiopaque tip of the feeding tube, preventing catastrophic aspiration from inadvertent pulmonary placement.',
+        whyIncorrect: 'Auscultating an air bolus (a) cannot reliably distinguish gastric from bronchial placement; bowel sounds (b) assess motility rather than tube location; patient affirmation (d) is subjective and unsafe.'
+      },
+      {
+        id: 8,
+        type: 'single',
+        question: 'Which of the following nutrients is most helpful in preventing birth defects and should be taken by women of childbearing age?',
+        options: [
+          { key: 'a', text: 'Folic acid' },
+          { key: 'b', text: 'Magnesium' },
+          { key: 'c', text: 'Calcium' },
+          { key: 'd', text: 'Selenium' }
+        ],
+        correctAnswers: ['a'],
+        rationale: 'Folic acid (folate/vitamin B9) supplementation before conception and during early pregnancy significantly reduces the risk of neural tube defects (such as spina bifida and anencephaly).',
+        whyCorrect: 'Folic acid (a) is essential for DNA synthesis and neural tube closure during the first 28 days of gestation, often before a woman realizes she is pregnant.',
+        whyIncorrect: 'Magnesium (b), calcium (c), and selenium (d) support neuromuscular, skeletal, and antioxidant functions respectively, but do not specifically prevent neural tube defects.'
+      },
+      {
+        id: 9,
+        type: 'single',
+        question: 'The nurse is reviewing discharge instructions for a patient on a low-fat diet. The nurse determines that the patient understands the dietary instructions if the patient selects which of the following food choices containing unsaturated fat?',
+        options: [
+          { key: 'a', text: 'Beef' },
+          { key: 'b', text: 'Hydrogenated oil' },
+          { key: 'c', text: 'Ice cream' },
+          { key: 'd', text: 'Almonds' }
+        ],
+        correctAnswers: ['d'],
+        rationale: 'Almonds and other tree nuts are rich in heart-healthy monounsaturated and polyunsaturated fats. Beef and ice cream are high in saturated fats, while hydrogenated oils contain unhealthy trans fats.',
+        whyCorrect: 'Almonds (d) provide cardioprotective unsaturated fats that help lower LDL cholesterol when substituted for saturated fats.',
+        whyIncorrect: 'Beef (a) and ice cream (c) contain predominantly saturated animal fats; hydrogenated oils (b) contain artificial trans fats that raise LDL and lower HDL cholesterol.'
+      },
+      {
+        id: 10,
+        type: 'sata',
+        question: 'The nurse is instructing the patient in selecting food items that contain common sources of protein in the diet. Which of the following food choices can be included in the teaching as examples? (Select all that apply.)',
+        options: [
+          { key: 'a', text: 'Fish' },
+          { key: 'b', text: 'Beans' },
+          { key: 'c', text: 'Eggs' },
+          { key: 'd', text: 'Apples' },
+          { key: 'e', text: 'Avocado' }
+        ],
+        correctAnswers: ['a', 'b', 'c'],
+        rationale: 'Fish and eggs are complete animal protein sources, and beans/legumes are rich plant-based protein sources. Apples primarily provide carbohydrates and fiber, while avocados are primarily a source of monounsaturated fats.',
+        whyCorrect: 'Fish (a) and eggs (c) supply high-biological-value complete proteins containing all essential amino acids, while beans (b) are an excellent plant-based protein source.',
+        whyIncorrect: 'Apples (d) consist mainly of simple/complex carbohydrates and dietary fiber; avocados (e) are nutrient-dense sources of monounsaturated fats rather than protein.'
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let currentIndex = 0;
+    let quizMode = 'study'; // 'study' | 'exam'
+    let reviewFilter = 'all'; // 'all' | 'missed'
+    let isQuizFinished = false;
+
+    // Track per-question user selections and submission state
+    // userState[i] = { selected: string[], submitted: boolean, isCorrect: boolean | null }
+    let userState = quizQuestions.map(() => ({
+      selected: [],
+      submitted: false,
+      isCorrect: null
+    }));
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuestionPills();
+      renderCurrentQuestion();
+      updateGlobalProgress();
+      lucide.createIcons();
+    });
+
+    // =========================================================================
+    // MODE SWITCHING (STUDY VS. EXAM)
+    // =========================================================================
+    function setMode(mode) {
+      if (quizMode === mode) return;
+      quizMode = mode;
+
+      const btnStudy = document.getElementById('btnModeStudy');
+      const btnExam = document.getElementById('btnModeExam');
+      const bannerText = document.getElementById('modeBannerText');
+      const liveBadge = document.getElementById('liveScoreBadge');
+
+      if (mode === 'study') {
+        btnStudy.className = 'px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white text-teal-800 shadow-xs';
+        btnExam.className = 'px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        bannerText.innerHTML = '<strong>Study Mode:</strong> Instant feedback and detailed clinical rationales are revealed after each submission.';
+        liveBadge.classList.remove('hidden');
+      } else {
+        btnExam.className = 'px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white text-teal-800 shadow-xs';
+        btnStudy.className = 'px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        bannerText.innerHTML = '<strong>Exam Simulation Mode:</strong> Rationales and scores are withheld until you complete and submit the full 10-question assessment.';
+        if (!isQuizFinished) {
+          liveBadge.classList.add('hidden');
+        }
+      }
+
+      renderQuestionPills();
+      if (!isQuizFinished) {
+        renderCurrentQuestion();
+      }
+      updateGlobalProgress();
+    }
+
+    // =========================================================================
+    // NAVIGATION PILLS RENDERING
+    // =========================================================================
+    function renderQuestionPills() {
+      const container = document.getElementById('questionPills');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const state = userState[idx];
+        const isCurrent = idx === currentIndex && !isQuizFinished;
+
+        let pillClasses = 'w-9 h-9 rounded-xl font-display font-bold text-xs flex items-center justify-center transition-all border ';
+
+        if (isCurrent) {
+          pillClasses += 'ring-2 ring-teal-600 ring-offset-2 ';
+        }
+
+        if (state.submitted) {
+          if (quizMode === 'exam' && !isQuizFinished) {
+            pillClasses += 'bg-slate-800 text-white border-slate-800';
+          } else if (state.isCorrect) {
+            pillClasses += 'bg-emerald-600 text-white border-emerald-600';
+          } else {
+            pillClasses += 'bg-rose-600 text-white border-rose-600';
+          }
+        } else if (state.selected.length > 0) {
+          pillClasses += 'bg-teal-50 text-teal-800 border-teal-300';
+        } else {
+          pillClasses += 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = pillClasses;
+        btn.textContent = q.id;
+        btn.setAttribute('aria-label', `Go to Question ${q.id}`);
+        btn.onclick = () => {
+          if (isQuizFinished) {
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+            isQuizFinished = false;
+          }
+          currentIndex = idx;
+          renderQuestionPills();
+          renderCurrentQuestion();
+          updateGlobalProgress();
+        };
+
+        container.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = quizQuestions[currentIndex];
+      const state = userState[currentIndex];
+      const showFeedback = state.submitted && (quizMode === 'study' || isQuizFinished);
+
+      // Hide validation toast
+      document.getElementById('validationToast').classList.add('hidden');
+
+      // Header Badges
+      document.getElementById('qNumberBadge').textContent = `Question ${q.id} of ${quizQuestions.length}`;
+      const qTypeBadge = document.getElementById('qTypeBadge');
+      const sataHintBox = document.getElementById('sataHintBox');
+
+      if (q.type === 'sata') {
+        qTypeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        qTypeBadge.innerHTML = `<i data-lucide="check-square" class="w-3.5 h-3.5"></i> Select All That Apply (SATA)`;
+        sataHintBox.classList.remove('hidden');
+      } else {
+        qTypeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200';
+        qTypeBadge.innerHTML = `<i data-lucide="circle-dot" class="w-3.5 h-3.5"></i> Single Choice`;
+        sataHintBox.classList.add('hidden');
+      }
+
+      // Status Pill
+      const statusPill = document.getElementById('qStatusPill');
+      if (state.submitted) {
+        if (quizMode === 'exam' && !isQuizFinished) {
+          statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-white';
+          statusPill.textContent = 'Recorded';
+        } else if (state.isCorrect) {
+          statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          statusPill.textContent = 'Correct';
+        } else {
+          statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+          statusPill.textContent = 'Incorrect';
+        }
+      } else {
+        statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-600';
+        statusPill.textContent = 'Unanswered';
+      }
+
+      // Question Text
+      document.getElementById('questionStem').textContent = q.question;
+
+      // Options Rendering
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const isSelected = state.selected.includes(opt.key);
+        const isActuallyCorrect = q.correctAnswers.includes(opt.key);
+
+        let cardClass = 'option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer select-none ';
+        let indicatorHTML = '';
+        let badgeHTML = '';
+
+        if (!showFeedback) {
+          // Interactive State (Before feedback is shown)
+          if (state.submitted && quizMode === 'exam') {
+            cardClass += 'disabled-option cursor-default ';
+          }
+          if (isSelected) {
+            cardClass += 'border-teal-600 bg-teal-50/60 shadow-xs';
+            indicatorHTML = q.type === 'sata'
+              ? `<div class="w-5 h-5 mt-0.5 rounded-md bg-teal-700 border-2 border-teal-700 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i></div>`
+              : `<div class="w-5 h-5 mt-0.5 rounded-full border-2 border-teal-700 flex items-center justify-center shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-teal-700"></div></div>`;
+          } else {
+            cardClass += 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50/80';
+            indicatorHTML = q.type === 'sata'
+              ? `<div class="w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 bg-white shrink-0"></div>`
+              : `<div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300 bg-white shrink-0"></div>`;
+          }
+        } else {
+          // Graded Feedback State
+          cardClass += 'disabled-option cursor-default ';
+          if (isSelected && isActuallyCorrect) {
+            cardClass += 'border-emerald-500 bg-emerald-50/70';
+            indicatorHTML = `<div class="w-5 h-5 mt-0.5 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i></div>`;
+            badgeHTML = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 shrink-0">Correct</span>`;
+          } else if (isSelected && !isActuallyCorrect) {
+            cardClass += 'border-rose-500 bg-rose-50/70';
+            indicatorHTML = `<div class="w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5 stroke-[3]"></i></div>`;
+            badgeHTML = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 shrink-0">Your Choice</span>`;
+          } else if (!isSelected && isActuallyCorrect) {
+            cardClass += 'border-amber-400 bg-amber-50/60 border-dashed';
+            indicatorHTML = `<div class="w-5 h-5 mt-0.5 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i></div>`;
+            badgeHTML = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 shrink-0">${q.type === 'sata' ? 'Missed Option' : 'Correct Answer'}</span>`;
+          } else {
+            cardClass += 'border-slate-200 bg-slate-50/50 opacity-70';
+            indicatorHTML = q.type === 'sata'
+              ? `<div class="w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 bg-white shrink-0"></div>`
+              : `<div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300 bg-white shrink-0"></div>`;
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cardClass;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.innerHTML = `
+          ${indicatorHTML}
+          <div class="flex-1 text-sm sm:text-base text-slate-800 leading-snug">
+            <span class="font-bold uppercase text-slate-900 mr-1.5">${opt.key}.</span>
+            <span>${opt.text}</span>
+          </div>
+          ${badgeHTML}
+        `;
+
+        if (!state.submitted) {
+          btn.onclick = () => toggleOption(opt.key);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Submit Action Row Visibility
+      const submitRow = document.getElementById('submitActionRow');
+      const btnSubmit = document.getElementById('btnSubmitAnswer');
+      const btnClear = document.getElementById('btnClearSelection');
+
+      if (state.submitted) {
+        submitRow.classList.add('hidden');
+      } else {
+        submitRow.classList.remove('hidden');
+        btnClear.classList.toggle('invisible', state.selected.length === 0);
+        btnSubmit.innerHTML = q.type === 'sata'
+          ? `<i data-lucide="check-square" class="w-4 h-4"></i><span>Check SATA Answer</span>`
+          : `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Submit Answer</span>`;
+      }
+
+      // Rationale Card Visibility
+      const rationaleCard = document.getElementById('rationaleCard');
+      if (showFeedback) {
+        rationaleCard.classList.remove('hidden');
+        const rHeader = document.getElementById('rationaleHeader');
+        const rIconWrap = document.getElementById('rationaleIconWrap');
+        const rIcon = document.getElementById('rationaleIcon');
+        const rTitle = document.getElementById('rationaleVerdictTitle');
+        const rSummary = document.getElementById('rationaleCorrectSummary');
+
+        const formattedCorrectKeys = q.correctAnswers.map(k => k.toUpperCase()).join(', ');
+
+        if (state.isCorrect) {
+          rationaleCard.className = 'mt-6 rounded-2xl border border-emerald-200 overflow-hidden animate-reveal shadow-xs';
+          rHeader.className = 'px-5 py-3.5 flex items-center justify-between gap-2 border-b border-emerald-200 bg-emerald-50 text-emerald-950';
+          rIconWrap.className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
+          rIcon.setAttribute('data-lucide', 'check-circle-2');
+          rTitle.textContent = 'Correct! Well done.';
+          rSummary.textContent = `Correct Answer${q.correctAnswers.length > 1 ? 's' : ''}: ${formattedCorrectKeys}`;
+        } else {
+          rationaleCard.className = 'mt-6 rounded-2xl border border-rose-200 overflow-hidden animate-reveal shadow-xs';
+          rHeader.className = 'px-5 py-3.5 flex items-center justify-between gap-2 border-b border-rose-200 bg-rose-50 text-rose-950';
+          rIconWrap.className = 'w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0';
+          rIcon.setAttribute('data-lucide', 'alert-triangle');
+          rTitle.textContent = q.type === 'sata' ? 'Incorrect or Incomplete Selection' : 'Incorrect Response';
+          rSummary.textContent = `Correct Answer${q.correctAnswers.length > 1 ? 's' : ''}: ${formattedCorrectKeys}`;
+        }
+
+        document.getElementById('rationaleMainText').textContent = q.rationale;
+        document.getElementById('rationaleWhyCorrect').textContent = q.whyCorrect;
+        document.getElementById('rationaleWhyIncorrect').textContent = q.whyIncorrect;
+      } else {
+        rationaleCard.classList.add('hidden');
+      }
+
+      // Bottom Prev / Next / Finish Controls
+      document.getElementById('btnPrev').disabled = currentIndex === 0;
+      const btnNext = document.getElementById('btnNext');
+      const btnNextLabel = document.getElementById('btnNextLabel');
+      const btnFinishEarly = document.getElementById('btnFinishEarly');
+
+      const allAnswered = userState.every(s => s.submitted);
+
+      if (currentIndex === quizQuestions.length - 1) {
+        btnNextLabel.textContent = 'Complete & View Results';
+        btnNext.className = 'px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition-all flex items-center gap-1.5 shadow-xs';
+        btnFinishEarly.classList.add('hidden');
+      } else {
+        btnNextLabel.textContent = 'Next Question';
+        btnNext.className = 'px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all flex items-center gap-1.5 shadow-xs';
+        btnFinishEarly.classList.toggle('hidden', !allAnswered);
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // OPTION SELECTION & SUBMISSION LOGIC
+    // =========================================================================
+    function toggleOption(key) {
+      const q = quizQuestions[currentIndex];
+      const state = userState[currentIndex];
+      if (state.submitted) return;
+
+      document.getElementById('validationToast').classList.add('hidden');
+
+      if (q.type === 'single') {
+        state.selected = [key];
+      } else {
+        // Multiple response (SATA)
+        const idx = state.selected.indexOf(key);
+        if (idx > -1) {
+          state.selected.splice(idx, 1);
+        } else {
+          state.selected.push(key);
+          state.selected.sort();
+        }
+      }
+
+      renderQuestionPills();
+      renderCurrentQuestion();
+    }
+
+    function clearCurrentSelection() {
+      const state = userState[currentIndex];
+      if (state.submitted) return;
+      state.selected = [];
+      document.getElementById('validationToast').classList.add('hidden');
+      renderQuestionPills();
+      renderCurrentQuestion();
+    }
+
+    function submitCurrentAnswer() {
+      const q = quizQuestions[currentIndex];
+      const state = userState[currentIndex];
+
+      if (state.selected.length === 0) {
+        const toast = document.getElementById('validationToast');
+        const msg = document.getElementById('validationToastMsg');
+        msg.textContent = q.type === 'sata'
+          ? 'Please select at least one option that applies before checking your answer.'
+          : 'Please choose an answer option before submitting.';
+        toast.classList.remove('hidden');
+        return;
+      }
+
+      // Evaluate exact match (NCLEX-style all-or-nothing scoring for SATA)
+      const sortedUser = [...state.selected].sort();
+      const sortedCorrect = [...q.correctAnswers].sort();
+      const isMatch =
+        sortedUser.length === sortedCorrect.length &&
+        sortedUser.every((val, index) => val === sortedCorrect[index]);
+
+      state.submitted = true;
+      state.isCorrect = isMatch;
+
+      updateGlobalProgress();
+      renderQuestionPills();
+      renderCurrentQuestion();
+
+      // In Exam mode, automatically advance if not on the last question
+      if (quizMode === 'exam' && currentIndex < quizQuestions.length - 1) {
+        setTimeout(() => {
+          navigateQuestion(1);
+        }, 280);
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < quizQuestions.length) {
+        currentIndex = nextIdx;
+        renderQuestionPills();
+        renderCurrentQuestion();
+        updateGlobalProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (nextIdx >= quizQuestions.length) {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS BAR & SCORE TRACKER
+    // =========================================================================
+    function updateGlobalProgress() {
+      const answeredCount = userState.filter(s => s.submitted).length;
+      const correctCount = userState.filter(s => s.submitted && s.isCorrect).length;
+      const pct = Math.round((answeredCount / quizQuestions.length) * 100);
+
+      document.getElementById('scoreText').textContent = `${correctCount} / ${quizQuestions.length}`;
+      document.getElementById('questionCounterText').textContent = isQuizFinished
+        ? `Completed ${quizQuestions.length} of ${quizQuestions.length} Questions`
+        : `Question ${currentIndex + 1} of ${quizQuestions.length} (${answeredCount} Answered)`;
+      document.getElementById('completionPercentText').textContent = `${pct}% Completed`;
+      document.getElementById('progressBarFill').style.width = `${Math.max(pct, 5)}%`;
+    }
+
+    // =========================================================================
+    // FINAL RESULTS & COMPREHENSIVE REVIEW DASHBOARD
+    // =========================================================================
+    function finishQuiz() {
+      const unansweredCount = userState.filter(s => !s.submitted).length;
+      if (unansweredCount > 0) {
+        const toast = document.getElementById('validationToast');
+        const msg = document.getElementById('validationToastMsg');
+        msg.textContent = `You still have ${unansweredCount} unanswered question${unansweredCount > 1 ? 's' : ''}. Use the numbered pills above to complete all items before viewing final results.`;
+        toast.classList.remove('hidden');
+        return;
+      }
+
+      isQuizFinished = true;
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultsView').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      renderQuestionPills();
+      updateGlobalProgress();
+      populateResultsDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateResultsDashboard() {
+      const total = quizQuestions.length;
+      const correctCount = userState.filter(s => s.isCorrect).length;
+      const incorrectCount = total - correctCount;
+      const percent = Math.round((correctCount / total) * 100);
+
+      document.getElementById('finalPercentDisplay').textContent = `${percent}%`;
+      document.getElementById('finalCorrectCount').textContent = `${correctCount} / ${total}`;
+      document.getElementById('finalIncorrectCount').textContent = `${incorrectCount} / ${total}`;
+      document.getElementById('missedFilterCount').textContent = incorrectCount;
+
+      const readinessBadge = document.getElementById('finalReadinessBadge');
+      const subtitle = document.getElementById('performanceSubtitle');
+
+      if (percent >= 80) {
+        readinessBadge.textContent = 'NCLEX Ready';
+        readinessBadge.className = 'font-bold text-emerald-300';
+        subtitle.textContent = 'Strong mastery of clinical nutrition concepts! Review any subtle rationales below to lock in your knowledge.';
+      } else if (percent >= 60) {
+        readinessBadge.textContent = 'Approaching Mastery';
+        readinessBadge.className = 'font-bold text-amber-300';
+        subtitle.textContent = 'Solid foundation. Focus on the missed questions and therapeutic diet rationales below to boost your score.';
+      } else {
+        readinessBadge.textContent = 'Focused Review Needed';
+        readinessBadge.className = 'font-bold text-rose-300';
+        subtitle.textContent = 'Carefully study each clinical rationale below, especially fluid diets, TPN protocols, and electrolyte food sources, then retake the quiz.';
+      }
+
+      // Breakdown by Single Choice vs SATA
+      let singleTotal = 0, singleCorrect = 0;
+      let sataTotal = 0, sataCorrect = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        if (q.type === 'single') {
+          singleTotal++;
+          if (userState[idx].isCorrect) singleCorrect++;
+        } else {
+          sataTotal++;
+          if (userState[idx].isCorrect) sataCorrect++;
+        }
+      });
+
+      const singlePct = singleTotal ? Math.round((singleCorrect / singleTotal) * 100) : 0;
+      const sataPct = sataTotal ? Math.round((sataCorrect / sataTotal) * 100) : 0;
+
+      document.getElementById('statSingleChoice').textContent = `${singleCorrect} / ${singleTotal} (${singlePct}%)`;
+      document.getElementById('barSingleChoice').style.width = `${singlePct}%`;
+
+      document.getElementById('statSataChoice').textContent = `${sataCorrect} / ${sataTotal} (${sataPct}%)`;
+      document.getElementById('barSataChoice').style.width = `${sataPct}%`;
+
+      renderReviewList();
+    }
+
+    function setReviewFilter(filter) {
+      reviewFilter = filter;
+      const allBtn = document.getElementById('filterAllBtn');
+      const missedBtn = document.getElementById('filterMissedBtn');
+
+      if (filter === 'all') {
+        allBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition-all';
+        missedBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        missedBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition-all';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = '';
+
+      const filteredItems = quizQuestions
+        .map((q, idx) => ({ q, idx, state: userState[idx] }))
+        .filter(item => reviewFilter === 'all' || !item.state.isCorrect);
+
+      if (filteredItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="trophy" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-slate-900">Perfect Score — Zero Missed Questions!</h4>
+            <p class="text-sm text-slate-600 mt-1">Switch back to "All Questions" to review every clinical rationale.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filteredItems.forEach(({ q, state }) => {
+        const isCorrect = state.isCorrect;
+        const borderClass = isCorrect ? 'border-slate-200' : 'border-rose-200';
+        const statusBadge = isCorrect
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect</span>`;
+
+        const optionsHTML = q.options.map(opt => {
+          const userPicked = state.selected.includes(opt.key);
+          const rightAns = q.correctAnswers.includes(opt.key);
+
+          let rowStyle = 'px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          let tag = '';
+
+          if (userPicked && rightAns) {
+            rowStyle += 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium';
+            tag = `<span class="text-[11px] font-bold text-emerald-700 shrink-0">✓ Selected & Correct</span>`;
+          } else if (userPicked && !rightAns) {
+            rowStyle += 'bg-rose-50 border-rose-300 text-rose-950 font-medium';
+            tag = `<span class="text-[11px] font-bold text-rose-700 shrink-0">✗ Your Selection</span>`;
+          } else if (!userPicked && rightAns) {
+            rowStyle += 'bg-amber-50/80 border-amber-300 border-dashed text-amber-950 font-medium';
+            tag = `<span class="text-[11px] font-bold text-amber-800 shrink-0">✓ Correct Answer</span>`;
+          } else {
+            rowStyle += 'bg-slate-50/60 border-slate-200/80 text-slate-600';
+          }
+
+          return `
+            <div class="${rowStyle}">
+              <div><strong class="uppercase mr-1.5">${opt.key}.</strong>${opt.text}</div>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border ${borderClass} shadow-xs overflow-hidden`;
+        card.innerHTML = `
+          <div class="px-5 sm:px-6 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-white">Question ${q.id}</span>
+              <span class="text-xs font-semibold text-slate-500">${q.type === 'sata' ? 'Select All That Apply (SATA)' : 'Single Choice'}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug">${q.question}</h4>
+            <div class="space-y-2">${optionsHTML}</div>
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200/80 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <div class="font-bold text-teal-900 uppercase tracking-wider text-xs mb-1 flex items-center gap-1.5">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-teal-700"></i>
+                Clinical Rationale
+              </div>
+              <p>${q.rationale}</p>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function retakeQuiz() {
+      currentIndex = 0;
+      isQuizFinished = false;
+      reviewFilter = 'all';
+      userState = quizQuestions.map(() => ({
+        selected: [],
+        submitted: false,
+        isCorrect: null
+      }));
+
+      document.getElementById('resultsView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      if (quizMode === 'exam') {
+        document.getElementById('liveScoreBadge').classList.add('hidden');
+      }
+
+      renderQuestionPills();
+      renderCurrentQuestion();
+      updateGlobalProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // SOURCE CODE EXPORT / COPY UTILITIES
+    // =========================================================================
+    function openSourceModal() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      document.getElementById('sourceCodePreview').value = fullHtml;
+      document.getElementById('copySourceBtnText').textContent = 'Copy HTML to Clipboard';
+      document.getElementById('sourceModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSourceModal() {
+      document.getElementById('sourceModal').classList.add('hidden');
+    }
+
+    function copyFullSource() {
+      const textarea = document.getElementById('sourceCodePreview');
+      textarea.select();
+      textarea.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        document.getElementById('copySourceBtnText').textContent = 'Copied to Clipboard!';
+      } catch (err) {
+        document.getElementById('copySourceBtnText').textContent = 'Press Ctrl+C / Cmd+C';
+      }
+    }
+
+    function downloadFullSource() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chapter30_nutrition_quiz.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
